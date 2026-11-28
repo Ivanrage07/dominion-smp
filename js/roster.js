@@ -12,21 +12,26 @@ function modeFromHash() {
   return modeById(id) ? id : MODES[0].id;
 }
 
-/* Keep only what the pages understand: known gamemodes, known tiers, each name once per gamemode. */
+/* A Minecraft username: Java names, plus the dot, star or space some Bedrock names have. 2 to 20 characters. */
+const NAME_RE = /^[A-Za-z0-9_.*-][A-Za-z0-9_ .*-]{1,19}$/;
+
+/* Keep only what the pages understand: known gamemodes, known tiers, valid names, each name once per gamemode.
+   Whatever is in rankings.json (edited on GitHub, by the bot or by hand) goes through here first. */
 function clean(d) {
-  d = d || {};
+  d = d && typeof d === 'object' ? d : {};
   const src = d.modes && typeof d.modes === 'object' ? d.modes : {}, modes = {};
   for (const m of MODES) {
     const seen = new Set(), out = [];
     for (const p of Array.isArray(src[m.id]) ? src[m.id] : []) {
       if (!p || typeof p.name !== 'string') continue;
-      const tier = String(p.tier).toUpperCase(), key = p.name.toLowerCase();
-      if (!TIERS.includes(tier) || seen.has(key)) continue;
-      seen.add(key); out.push({ name: p.name, tier });
+      const name = p.name.trim(), tier = String(p.tier).toUpperCase(), key = name.toLowerCase();
+      if (!NAME_RE.test(name) || !TIERS.includes(tier) || seen.has(key)) continue;
+      seen.add(key); out.push({ name, tier });
     }
     modes[m.id] = out;
   }
-  return { updated: typeof d.updated === 'string' ? d.updated : '', modes };
+  const updated = typeof d.updated === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.updated) ? d.updated : '';
+  return { updated, modes };
 }
 function fmtDate(iso) {
   if (!iso) return '';
@@ -41,11 +46,14 @@ function fmtDate(iso) {
   if (!GH.owner) GH.owner = host.slice(0, -10);
   if (!GH.repo) { const seg = location.pathname.split('/').filter(Boolean)[0]; GH.repo = seg && !/\.html?$/i.test(seg) ? decodeURIComponent(seg) : host; }
 })();
+/* The admin key is kept only until the browser is closed, so a shared computer doesn't stay signed in.
+   (Older versions kept it for good; that copy is deleted here.) */
 const KEY = 'dominion-admin-key';
+try { localStorage.removeItem(KEY); } catch (e) { }
 let sha = null;
 const ghReady = () => !!(GH.owner && GH.repo);
-function token() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
-function setToken(t) { try { if (t) localStorage.setItem(KEY, t); else localStorage.removeItem(KEY); } catch (e) { } }
+function token() { try { return sessionStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+function setToken(t) { try { if (t) sessionStorage.setItem(KEY, t); else sessionStorage.removeItem(KEY); } catch (e) { } }
 function ghURL(p) { return 'https://api.github.com/repos/' + encodeURIComponent(GH.owner) + '/' + encodeURIComponent(GH.repo) + (p || ''); }
 function ghHeaders(tok) { const hd = { Accept: 'application/vnd.github+json' }; if (tok) hd.Authorization = 'Bearer ' + tok; return hd; }
 function b64decode(s) { const bin = atob(String(s).replace(/\s/g, '')); return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))); }
@@ -236,5 +244,5 @@ function createTierList(root, opts) {
   return { render, leave };
 }
 
-D.roster = { clean, fmtDate, modeFromHash, ghReady, token, setToken, fetchRemote, load, verifyKey, save, createModeTabs, fillTierPick, createTierList };
+D.roster = { NAME_RE, clean,fmtDate, modeFromHash, ghReady, token, setToken, fetchRemote, load, verifyKey, save, createModeTabs, fillTierPick, createTierList };
 })();

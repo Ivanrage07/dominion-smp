@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PvP · Dominion SMP</title>
+<meta name="description" content="Dominion PvP: 1v1 kit duels, parties and tournaments in real Minecraft biomes.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="Dominion SMP home">
+      <svg class="star" viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 1h1v2h-1zM5 3h3v1h-3zM1 4h11v1h-11zM2 5h9v1h-9zM3 6h7v1h-7zM4 7h5v2h-5zM3 9h3v1h-3zM7 9h3v1h-3zM3 10h2v1h-2zM8 10h2v1h-2zM2 11h1v1h-1zM10 11h1v1h-1z"/></svg>
+      <span>Dominion</span><span class="brand-tag">SMP</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="pvp.html" aria-current="page">PvP</a>
+      <a href="rankings.html">Rankings</a>
+      <a href="gallery.html">Gallery</a>
+    </nav>
+    <div class="topbar-end">
+      <a class="season-pill" href="season.html">Season</a>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Change theme" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero" aria-label="Dominion PvP">
+    <img class="hero-bg" src="assets/photos/duels.webp" alt="" width="1600" height="900" fetchpriority="high">
+    <div class="hero-copy">
+      <p class="eyebrow enter"><svg class="star" viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 1h1v2h-1zM5 3h3v1h-3zM1 4h11v1h-11zM2 5h9v1h-9zM3 6h7v1h-7zM4 7h5v2h-5zM3 9h3v1h-3zM7 9h3v1h-3zM3 10h2v1h-2zM8 10h2v1h-2zM2 11h1v1h-1zM10 11h1v1h-1z"/></svg>Dominion PvP</p>
+      <h1 class="hero-title enter" style="--d:1">Kit duels</h1>
+      <p class="hero-lede enter" style="--d:2">Pick a kit, pick a biome, and fight. Your own items are never at risk.</p>
+      <div class="cta enter" style="--d:3" id="pvp-cta">
+        <a class="btn btn-primary" id="kits-btn" href="#kits">See the kits</a>
+        <a class="btn btn-ghost" href="rankings.html">Rankings</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="enter" style="--d:4" data-join></div>
+
+  <section class="section reveal" id="kits" aria-labelledby="kits-title">
+    <div class="section-head">
+      <div>
+        <h2 class="h2" id="kits-title">Kits</h2>
+        <p class="sub">Everyone gets the same gear. Skill decides it.</p>
+      </div>
+    </div>
+    <div class="kits" id="kit-list"></div>
+  </section>
+
+  <section class="section reveal" aria-labelledby="play-title">
+    <div class="section-head">
+      <h2 class="h2" id="play-title">Ways to play</h2>
+    </div>
+    <div class="rows">
+      <article class="row"><div><h3>Duel</h3><p>Challenge anyone. Best of 1, 3 or 5.</p></div><span class="tag cmd">/duel</span></article>
+      <article class="row"><div><h3>Queue</h3><p>Join a kit queue in the lobby and get matched.</p></div><span class="tag cmd">Lobby</span></article>
+      <article class="row"><div><h3>Party</h3><p>Free for all, or split into two teams.</p></div><span class="tag cmd">/party</span></article>
+      <article class="row"><div><h3>Tournament</h3><p>A 1v1 knockout bracket.</p></div><span class="tag cmd">/tournament</span></article>
+      <article class="row"><div><h3>Watch</h3><p>Spectate any live fight.</p></div><span class="tag cmd">/watch</span></article>
+      <article class="row"><div><h3>Kit layouts</h3><p>Set up each kit's hotbar your way.</p></div><span class="tag cmd">/duel</span></article>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-labelledby="arena-title">
+    <div class="section-head">
+      <div>
+        <h2 class="h2" id="arena-title">Arenas</h2>
+        <p class="sub">Fight in real terrain. Every block is put back after the fight.</p>
+      </div>
+    </div>
+    <div class="tags" id="biomes"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <p class="foot-brand"><svg class="star" viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 1h1v2h-1zM5 3h3v1h-3zM1 4h11v1h-11zM2 5h9v1h-9zM3 6h7v1h-7zM4 7h5v2h-5zM3 9h3v1h-3zM7 9h3v1h-3zM3 10h2v1h-2zM8 10h2v1h-2zM2 11h1v1h-1zM10 11h1v1h-1z"/></svg>Dominion SMP</p>
+    <p><a href="admin.html">Admin</a></p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/pvp.js"></script>
+</body>
+</html>

@@ -3,12 +3,17 @@
    ============================================================ */
 window.DOMINION = {
 
-  /* ---------- this season ---------- */
+  /* ---------- the current season ---------- */
   SEASON: {
-    number: 1,
     theme: 'Legendary weapons',
-    intro: 'Each weapon has two abilities. Tap one to see them.'
+    intro: 'Each weapon has two abilities.'
   },
+
+  /* ---------- previous seasons, newest first ---------- */
+  /* When a season ends, copy its theme here and put the new one in SEASON above. */
+  PAST_SEASONS: [
+    { theme: 'Bloodlines', desc: 'Origins Reborn' }
+  ],
 
   /* ---------- how to join ---------- */
   /* One address for everything: players land in the hub and pick a server there. Leave one empty ('') to hide it. */

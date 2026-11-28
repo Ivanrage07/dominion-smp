@@ -3,9 +3,13 @@
 'use strict';
 const D = window.DOMINION, { $, h } = D.ui, S = D.sprites;
 
-document.title = 'Season ' + D.SEASON.number + ' · Dominion SMP';
 $('#season-theme').textContent = D.SEASON.theme;
 $('#season-intro').textContent = D.SEASON.intro;
+
+/* earlier seasons, newest first */
+const past = D.PAST_SEASONS || [];
+$('#past').hidden = !past.length;
+for (const s of past) $('#past-list').append(h('article', { class: 'row' }, h('div', null, [h('h3', { text: s.theme }), s.desc ? h('p', { text: s.desc }) : null])));
 
 D.WEAPONS.forEach((w, j) => {
   $('#wgrid').append(h('button', { class: 'wcard', type: 'button', style: '--j:' + j, 'aria-label': w.name + ', ' + w.type + '. Show details', onclick: () => openWeapon(w) }, [

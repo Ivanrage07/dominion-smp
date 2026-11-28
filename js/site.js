@@ -72,9 +72,6 @@ for (const slot of $$('[data-join]')) {
   for (const [name, btns] of items) slot.append(h('div', { class: 'join-item' }, [h('span', { class: 'lbl', text: name }), h('div', { class: 'join-addrs' }, btns)]));
 }
 
-/* ---------- "Season N" wherever it appears ---------- */
-for (const n of $$('[data-season]')) n.textContent = 'Season ' + D.SEASON.number;
-
 /* ---------- themes ---------- */
 /* To add one: copy a [data-theme] block in css/styles.css, then list it here. */
 const THEMES = [['dark', 'Dark'], ['light', 'Light'], ['ember', 'Ember'], ['nether', 'Nether'], ['end', 'End']];

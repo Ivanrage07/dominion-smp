@@ -2,6 +2,8 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin · Dominion SMP</title>
 <meta name="robots" content="noindex">
@@ -27,7 +29,7 @@
       <a href="gallery.html">Gallery</a>
     </nav>
     <div class="topbar-end">
-      <a class="season-pill" href="season.html"><span data-season>Season 1</span></a>
+      <a class="season-pill" href="season.html">Season</a>
       <button class="icon-btn" id="theme-btn" type="button" aria-label="Change theme" aria-expanded="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
       </button>
@@ -39,17 +41,15 @@
   <header class="page-head">
     <div>
       <h1 class="enter">Admin</h1>
-      <p class="sub enter" style="--d:1" id="admin-sub">Admins only.</p>
+      <p class="sub enter" style="--d:1" id="admin-sub"></p>
     </div>
     <button class="btn btn-ghost btn-sm" id="signout" type="button" hidden>Sign out</button>
   </header>
 
-  <p class="card" id="setup-note" hidden>Rankings can only be edited on the live site, by admins with a key.</p>
-
   <form class="card form-row" id="signin" autocomplete="off" novalidate hidden>
     <div class="field">
       <label for="key">Admin key</label>
-      <input class="input" id="key" name="key" type="password" placeholder="Paste your admin key" spellcheck="false" autocomplete="off">
+      <input class="input" id="key" name="key" type="password" spellcheck="false" autocomplete="off">
     </div>
     <button class="btn btn-primary" id="signin-btn" type="submit">Sign in</button>
     <p class="form-msg" id="signin-msg" role="alert"></p>
@@ -60,7 +60,7 @@
     <form class="card form-row" id="add-form" autocomplete="off" novalidate>
       <div class="field">
         <label for="add-name">Player</label>
-        <input class="input" id="add-name" name="add-name" maxlength="20" placeholder="Minecraft username" spellcheck="false">
+        <input class="input" id="add-name" name="add-name" maxlength="20" spellcheck="false">
       </div>
       <div class="field">
         <span class="lbl" id="add-tier-label">Tier</span>
@@ -76,7 +76,6 @@
 <footer class="foot">
   <div class="wrap foot-inner">
     <p class="foot-brand"><svg class="star" viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 1h1v2h-1zM5 3h3v1h-3zM1 4h11v1h-11zM2 5h9v1h-9zM3 6h7v1h-7zM4 7h5v2h-5zM3 9h3v1h-3zM7 9h3v1h-3zM3 10h2v1h-2zM8 10h2v1h-2zM2 11h1v1h-1zM10 11h1v1h-1z"/></svg>Dominion SMP</p>
-    <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
   </div>
 </footer>
 

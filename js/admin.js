@@ -3,8 +3,10 @@
    so nobody without one can change rankings.json, whatever they do in their own browser. */
 (function () {
 'use strict';
+/* Never work inside another site's frame: it could trick a signed-in admin into clicking. */
+if (window.top !== window.self) { document.getElementById('main').textContent = ''; return; }
 const D = window.DOMINION, { $, h, toast } = D.ui, R = D.roster, MODES = D.MODES, TIERS = D.TIERS.flat();
-const NAME_RE = /^[A-Za-z0-9_.*-][A-Za-z0-9_ .*-]{1,19}$/;
+const NAME_RE = R.NAME_RE;
 const EMPTY = R.clean({});
 
 let saved = clone(EMPTY), draft = clone(EMPTY), loaded = false, saving = false;
@@ -56,11 +58,10 @@ window.addEventListener('hashchange', () => {
 /* ---------- which part of the page is showing ---------- */
 function show() {
   const ready = R.ghReady(), signedIn = ready && !!R.token();
-  $('#setup-note').hidden = ready;
   $('#signin').hidden = !ready || signedIn;
   $('#editor').hidden = !(signedIn && loaded);
   $('#signout').hidden = !signedIn;
-  $('#admin-sub').textContent = !ready ? 'Admins only.' : !signedIn ? 'Sign in to edit the rankings.' : loaded ? 'Drag a player to another tier, or tap a name.' : 'Loading rankings…';
+  $('#admin-sub').textContent = signedIn && !loaded ? 'Loading…' : '';
   if (!signedIn) closeMenu();
   updateSavebar();
 }
@@ -71,8 +72,8 @@ async function start() {
     saved = (await R.fetchRemote()) || clone(EMPTY); draft = clone(saved); loaded = true;
     show(); draw(true); renderTierPick();
   } catch (e) {
-    if (/401/.test(String(e && e.message))) { R.setToken(''); show(); $('#signin-msg').textContent = 'Your admin key stopped working. Sign in again.'; }
-    else $('#admin-sub').textContent = 'Couldn’t load the rankings. Check your connection and reload.';
+    if (/401/.test(String(e && e.message))) { R.setToken(''); show(); $('#signin-msg').textContent = 'Key expired.'; }
+    else $('#admin-sub').textContent = 'Couldn’t load the rankings.';
   }
 }
 
@@ -80,22 +81,22 @@ async function start() {
 $('#signin').addEventListener('submit', async e => {
   e.preventDefault();
   const inp = $('#key'), msg = $('#signin-msg'), btn = $('#signin-btn'), tok = inp.value.trim();
-  if (!tok) { msg.textContent = 'Paste your admin key first.'; inp.focus(); return; }
-  msg.textContent = 'Checking your key…'; btn.disabled = true;
+  if (!tok) { msg.textContent = ''; inp.focus(); return; }
+  msg.textContent = 'Checking…'; btn.disabled = true;
   const result = await R.verifyKey(tok);
   btn.disabled = false;
   if (result !== 'ok') {
-    msg.textContent = result === 'invalid' ? 'That key isn’t valid. Check you copied all of it.'
-      : result === 'read_only' ? 'That key can read the rankings but can’t change them.'
-      : result === 'network' ? 'Couldn’t reach GitHub. Check your connection and try again.'
-      : 'That key can’t open the Dominion rankings.';
+    msg.textContent = result === 'invalid' ? 'Invalid key.'
+      : result === 'read_only' ? 'This key is read-only.'
+      : result === 'network' ? 'Couldn’t reach GitHub.'
+      : 'This key has no access.';
     return;
   }
   R.setToken(tok); inp.value = ''; msg.textContent = '';
   await start(); toast('Signed in.');
 });
 $('#signout').addEventListener('click', () => {
-  if (changeCount() > 0) { toast('Save or discard your changes first.'); return; }
+  if (changeCount() > 0) { toast('Unsaved changes.'); return; }
   R.setToken(''); loaded = false; show(); toast('Signed out.');
 });
 
@@ -104,8 +105,8 @@ function renderTierPick() { R.fillTierPick($('#add-tier'), addTier, id => { addT
 $('#add-form').addEventListener('submit', e => {
   e.preventDefault();
   const inp = $('#add-name'), msg = $('#add-msg'), name = inp.value.trim();
-  if (!name) { msg.textContent = 'Enter a username first.'; inp.focus(); return; }
-  if (!NAME_RE.test(name)) { msg.textContent = 'Use 2 to 20 letters, numbers, spaces, dots or underscores.'; inp.focus(); return; }
+  if (!name) { msg.textContent = ''; inp.focus(); return; }
+  if (!NAME_RE.test(name)) { msg.textContent = 'Invalid username.'; inp.focus(); return; }
   if (players().some(p => p.name.toLowerCase() === name.toLowerCase())) { msg.textContent = name + ' is already ranked in ' + modeName() + '.'; inp.focus(); return; }
   players().push({ name, tier: addTier }); msg.textContent = ''; inp.value = '';
   draw(); inp.focus();
@@ -147,7 +148,7 @@ window.addEventListener('resize', closeMenu);
 function todayISO() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 async function save() {
   if (saving) return;
-  if (!(R.ghReady() && R.token())) { toast('Sign in as an admin to save.'); return; }
+  if (!(R.ghReady() && R.token())) { toast('Not signed in.'); return; }
   saving = true; const btn = $('#save-btn'); btn.disabled = true; btn.textContent = 'Saving…';
   const next = clone(draft); next.updated = todayISO();
   try {
@@ -158,11 +159,11 @@ async function save() {
     if (/conflict/.test(code)) {
       let r = null; try { r = await R.fetchRemote(); } catch (e) { }
       if (r) { saved = r; draft = clone(r); draw(); }
-      toast('Someone else saved first. Their version is loaded, so make your change again.');
+      toast('Someone else saved first. Their version is loaded.');
     }
-    else if (/bad_key/.test(code)) { loaded = false; show(); $('#signin-msg').textContent = 'Your admin key stopped working. Sign in again.'; }
-    else if (/denied/.test(code)) toast('Only server admins can save rankings.');
-    else toast('Couldn’t save. Check your connection and try again.');
+    else if (/bad_key/.test(code)) { loaded = false; show(); $('#signin-msg').textContent = 'Key expired.'; }
+    else if (/denied/.test(code)) toast('This key can’t save.');
+    else toast('Couldn’t save.');
   } finally { saving = false; btn.disabled = false; btn.textContent = 'Save'; }
 }
 $('#save-btn').addEventListener('click', save);

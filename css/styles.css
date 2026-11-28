@@ -123,6 +123,7 @@ a{color:var(--accent)}
 .page-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--sp-4);margin-bottom:var(--sp-6)}
 .page-head h1{font-weight:700;font-size:clamp(2rem,5vw,3rem);line-height:1}
 .page-head .sub{margin-top:var(--sp-2)}
+.page-head .sub:empty{display:none}
 .page-head .live{margin-bottom:var(--sp-3)}
 .live{display:inline-flex;align-items:center;color:var(--accent);font-weight:600;font-size:.8125rem;line-height:1;letter-spacing:.06em;text-transform:uppercase}
 .section{margin-top:var(--sp-9);scroll-margin-top:calc(64px + var(--sp-5))}

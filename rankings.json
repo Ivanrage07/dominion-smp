@@ -3,20 +3,20 @@
   "modes": {
     "sword": [
       {
-        "name": "Nhetwork",
-        "tier": "HT1"
-      },
-      {
         "name": "Gtks",
         "tier": "HT2"
       },
       {
-        "name": "Ryxc_",
+        "name": "osnsRauf",
+        "tier": "LT2"
+      },
+      {
+        "name": "Nhetwork",
         "tier": "HT1"
       },
       {
-        "name": "osnsRauf",
-        "tier": "LT2"
+        "name": "Ryxc_",
+        "tier": "HT1"
       }
     ],
     "axe": [
@@ -27,6 +27,14 @@
       {
         "name": "geekinrayy",
         "tier": "LT1"
+      },
+      {
+        "name": "Nhetwork",
+        "tier": "HT2"
+      },
+      {
+        "name": "Gtks",
+        "tier": "LT2"
       }
     ],
     "uhc": [

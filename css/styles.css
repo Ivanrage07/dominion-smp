@@ -263,6 +263,9 @@ button.tag:hover{border-color:var(--accent)}
 .tier.is-empty .tier-label{background:none;box-shadow:inset 4px 0 0 color-mix(in srgb,var(--tc) 30%,transparent);color:var(--muted)}
 .tier-drop{display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:var(--sp-2);padding:var(--sp-2) var(--sp-4)}
 .chip{position:relative;display:inline-flex;align-items:center;padding:var(--sp-2) var(--sp-4);border:1px solid color-mix(in srgb,var(--tc) 40%,var(--border));border-radius:var(--r);background:var(--surface-2);color:var(--text);font-weight:600;font-size:.9375rem;line-height:1.25;transition:border-color .2s,transform .2s var(--ease),opacity .2s}
+.chip{gap:var(--sp-2);max-width:100%}
+.chip>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip-head{flex:none;width:20px;height:20px;margin-left:calc(var(--sp-2) * -1);image-rendering:pixelated}
 .editing .chip{cursor:grab;user-select:none}
 .editing .chip:hover,.editing .chip:focus-visible{border-color:var(--tc);transform:translateY(-2px)}
 .chip.dragging{opacity:.35}
@@ -346,6 +349,8 @@ button.tag:hover{border-color:var(--accent)}
   .brand-tag{display:none}
 }
 @media (max-width:360px){
+  .brand{font-size:1.125rem}
+  .season-pill{padding-inline:var(--sp-2)}
   .modes{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){

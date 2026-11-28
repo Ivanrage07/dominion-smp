@@ -169,14 +169,24 @@ function createTierList(root, opts) {
     root.append(box);
   });
 
+  /* The player's Minecraft head, cut from their real skin. Unknown names get the default skin;
+     if the image can't load at all, the name shows on its own. */
+  function head(name) {
+    return h('img', {
+      class: 'chip-head', src: 'https://mc-heads.net/avatar/' + encodeURIComponent(name) + '/64', alt: '',
+      width: '20', height: '20', loading: 'lazy', decoding: 'async', draggable: 'false', referrerpolicy: 'no-referrer',
+      onerror: e => e.currentTarget.remove()
+    });
+  }
   function chip(p, id) {
-    if (!editable) return h('span', { class: 'chip', 'data-name': p.name, text: p.name });
+    const kids = [head(p.name), h('span', { text: p.name })];
+    if (!editable) return h('span', { class: 'chip', 'data-name': p.name }, kids);
     const pick = e => { if (opts.onPick) opts.onPick(p.name, e.currentTarget); };
     return h('span', {
-      class: 'chip', 'data-name': p.name, text: p.name, role: 'button', tabindex: '0', draggable: 'true',
+      class: 'chip', 'data-name': p.name, role: 'button', tabindex: '0', draggable: 'true',
       'aria-haspopup': 'dialog', 'aria-label': p.name + ', ' + id + '. Move or remove',
       onclick: pick, onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e); } }
-    });
+    }, kids);
   }
 
   let first = true;

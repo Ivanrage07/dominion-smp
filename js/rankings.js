@@ -13,7 +13,7 @@ const tabs = R.createModeTabs($('#modes'), { value: mode, panel: 'tierlist', onC
 
 /* Draw the chosen gamemode. fresh = it's a different gamemode from the one on screen. */
 function show(fresh) {
-  $('#edit-link').href = 'admin.html#' + mode;
+  $('#edit-link').href = 'admin#' + mode;
   if (!data) return;
   const players = data.modes[mode], n = players.length, when = R.fmtDate(data.updated);
   list.render(players, { fresh });

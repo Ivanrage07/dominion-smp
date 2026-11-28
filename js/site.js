@@ -35,7 +35,7 @@ function shot(id, opts) {
   ];
   return opts.onclick
     ? h('button', { class: 'shot', type: 'button', 'aria-label': 'View photo: ' + cap, onclick: opts.onclick }, kids)
-    : h('a', { class: 'shot', href: 'gallery.html#' + id, 'aria-label': 'View photo: ' + cap }, kids);
+    : h('a', { class: 'shot', href: 'gallery#' + id, 'aria-label': 'View photo: ' + cap }, kids);
 }
 
 /* ---------- toast ---------- */

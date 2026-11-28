@@ -47,7 +47,7 @@ document.addEventListener('keydown', e => {
   }
 });
 
-/* arriving from another page with gallery.html#photo_name opens that photo */
+/* arriving from another page with gallery#photo_name opens that photo */
 function openFromHash() { let id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { } if (id) open(id); }
 window.addEventListener('hashchange', openFromHash);
 openFromHash();

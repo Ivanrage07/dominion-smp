@@ -1,7 +1,12 @@
 {
   "updated": "2026-11-28",
   "modes": {
-    "sword": [],
+    "sword": [
+      {
+        "name": "Nhetwork",
+        "tier": "HT1"
+      }
+    ],
     "axe": [
       {
         "name": "osnsGami",

@@ -12,6 +12,8 @@ function rgb2hex(c) { return '#' + c.map(v => Math.max(0, Math.min(255, Math.rou
 /* t runs along the blade (bottom-left to top-right), s runs across it. */
 function gridFrom(fn, n) { n = n || 16; const g = []; for (let y = 0; y < n; y++) { const r = []; for (let x = 0; x < n; x++) r.push(fn(x - y, x + y - (n - 1), x, y) || ''); g.push(r); } return g; }
 function gridMask(rows) { return rows.map(r => r.split('').map(c => (c === '.' ? '' : c))); }
+/* a hand-drawn 16x16 picture; short rows and missing rows are filled with empty pixels */
+function mask16(rows) { const all = rows.map(r => r.padEnd(16, '.')); while (all.length < 16) all.push(''.padEnd(16, '.')); return gridMask(all); }
 function paint(grid, pal, outline) {
   const H = grid.length, W = grid[0].length;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -142,6 +144,56 @@ const SHAPES = {
       return rgb2hex(shade(c, face === 0 ? 1.1 : (face === 1 ? 0.88 : 0.7)));
     });
   },
+  axe() {
+    return gridFrom((t, s) => {
+      if (t >= -13 && t <= 9 && (s === 0 || s === 1)) return t <= -11 ? 'g' : 'h';
+      if (s <= -1 && s >= -7) { const half = 2 + (-s - 1) * 0.6; if (Math.abs(t - 6) <= half) return s <= -7 ? 'b' : (s === -1 ? 'c' : 'a'); }
+      if (s === 2 && t >= 4 && t <= 8) return 'c';
+      return '';
+    });
+  },
+  mace() {
+    return gridFrom((t, s) => {
+      if (t >= -13 && t <= 3 && (s === 0 || s === 1)) return t <= -11 ? 'g' : 'h';
+      const dt = t - 7.5, ds = s - 0.5, r = Math.hypot(dt, ds);
+      if (r <= 4.3) return (dt + ds) > 2 ? 'b' : ((dt + ds) < -2.5 ? 'c' : 'a');
+      if ((Math.abs(ds) >= 5 && Math.abs(ds) <= 6.2 && Math.abs(dt) <= 0.6) || (dt >= 5 && dt <= 6.2 && Math.abs(ds) <= 0.6)) return 'c';
+      return '';
+    });
+  },
+  apple() {
+    return mask16([
+      '................',
+      '........h.......',
+      '.......h.gg.....',
+      '.......hggg.....',
+      '...aaaahaaaa....',
+      '..abbaaaaaaac...',
+      '.abbaaaaaaaaac..',
+      '.abaaaaaaaaaac..',
+      '.aaaaaaaaaaaac..',
+      '.aaaaaaaaaaacc..',
+      '.caaaaaaaaaacc..',
+      '..caaaaaaaacc...',
+      '...ccaacaacc....',
+      '....cc..cc......']);
+  },
+  chestplate() {
+    return mask16([
+      '................',
+      '................',
+      '..baa......aac..',
+      '.bbaaa....aaacc.',
+      '.baaaaaaaaaaaac.',
+      '.baaaaaaaaaaaac.',
+      '.bbcbaaaaaacacc.',
+      '...baaaaaaaac...',
+      '...baaaaaaaac...',
+      '...baaaaaaaac...',
+      '...baaaaaaaac...',
+      '...baaaaaaaac...',
+      '...bccccccccc...']);
+  },
   trophy() {
     return gridMask([
       '................',
@@ -177,5 +229,23 @@ function iconURL(kind) {
   });
 }
 
-D.sprites = { weaponURL, iconURL };
+/* ---------- gamemode icons (the "icon" of each entry in MODES in data.js) ---------- */
+const DIAMOND = { a: '#4ee6d9', b: '#b8fff8', c: '#25a59b', e: '#ffffff', d: '#c9c9c9', g: '#2f3e46', h: '#7a5131', p: '#2f3e46', k: '#0d1416' };
+const WOOD = { h: '#7a5131', g: '#3b2a1c' };
+const MODE_ART = {
+  sword: () => paint(SHAPES.sword({}), DIAMOND),
+  axe: () => paint(SHAPES.axe(), Object.assign({}, DIAMOND, WOOD)),
+  apple: () => paint(SHAPES.apple(), { a: '#f2c230', b: '#fff1a1', c: '#c08a12', h: '#6b4a2f', g: '#5bb04a', k: '#2a1a08' }),
+  chestplate: () => paint(SHAPES.chestplate(), DIAMOND),
+  mace: () => paint(SHAPES.mace(), Object.assign({ a: '#8f9aa6', b: '#d7dde3', c: '#59626d', k: '#14171a' }, WOOD)),
+  spearmace() {
+    const spear = paint(SHAPES.spear(), Object.assign({}, DIAMOND, WOOD)), mace = MODE_ART.mace();
+    const cv = document.createElement('canvas'); cv.width = 16; cv.height = 16; const g = cv.getContext('2d');
+    g.drawImage(spear, 0, 0); g.save(); g.translate(16, 0); g.scale(-1, 1); g.drawImage(mace, 0, 0); g.restore();
+    return cv;
+  }
+};
+function modeURL(icon) { return urlOf('mode:' + icon, MODE_ART[icon] || (() => paint(SHAPES.trophy(), { a: '#e8b54a', b: '#ffe08a', c: '#a8741e', k: '#2a1a08' }))); }
+
+D.sprites = { weaponURL, iconURL, modeURL };
 })();

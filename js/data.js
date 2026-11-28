@@ -53,13 +53,14 @@ window.DOMINION = {
 
   /* ---------- rankings: gamemodes ---------- */
   /* Each gamemode has its own tier list. "id" is what rankings.json stores, so to rename a gamemode change "name" only. */
+  /* icon: sword, axe, apple, chestplate, mace or spearmace (pixel art drawn in js/sprites.js) */
   MODES: [
-    { id: 'sword', name: 'Sword' },
-    { id: 'axe', name: 'Axe' },
-    { id: 'uhc', name: 'UHC' },
-    { id: 'diamond_smp', name: 'Diamond SMP' },
-    { id: 'mace', name: 'Mace' },
-    { id: 'spearmace', name: 'Spearmace' }
+    { id: 'sword', name: 'Sword', icon: 'sword' },
+    { id: 'axe', name: 'Axe', icon: 'axe' },
+    { id: 'uhc', name: 'UHC', icon: 'apple' },
+    { id: 'diamond_smp', name: 'Diamond SMP', icon: 'chestplate' },
+    { id: 'mace', name: 'Mace', icon: 'mace' },
+    { id: 'spearmace', name: 'Spearmace', icon: 'spearmace' }
   ],
 
   /* ---------- rankings: tiers ---------- */

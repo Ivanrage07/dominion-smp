@@ -50,11 +50,29 @@
   </header>
   <div class="enter" id="modes" style="--d:2"></div>
   <div id="rank-panel" role="tabpanel" aria-label="Tier list">
-    <ol class="board" id="overall" hidden></ol>
+    <div id="overall" hidden>
+      <div class="podium" id="podium"></div>
+      <ol class="board" id="board" start="4"></ol>
+    </div>
     <div class="tier-preview" id="tier-preview"></div>
     <div id="tierlist" hidden></div>
   </div>
 </main>
+
+<div class="modal" id="player-modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card player-card" role="dialog" aria-modal="true" aria-labelledby="pm-name">
+    <button class="icon-btn modal-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <div class="modal-art"><img id="pm-body" alt=""></div>
+    <div class="modal-body">
+      <div>
+        <h2 id="pm-name"></h2>
+        <p class="modal-meta" id="pm-meta"></p>
+      </div>
+      <ul class="pm-modes" id="pm-modes"></ul>
+    </div>
+  </div>
+</div>
 
 <footer class="foot">
   <div class="wrap foot-inner">
@@ -65,6 +83,7 @@
 
 <script src="js/data.js"></script>
 <script src="js/site.js"></script>
+<script src="js/sprites.js"></script>
 <script src="js/roster.js"></script>
 <script src="js/rankings.js"></script>
 </body>

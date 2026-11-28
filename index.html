@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dominion SMP</title>
+<meta name="description" content="Dominion SMP, a Minecraft server made in Ghana. Survival, low-ping duels, and a new theme every season.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="Dominion SMP home">
+      <svg class="star" viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 1h1v2h-1zM5 3h3v1h-3zM1 4h11v1h-11zM2 5h9v1h-9zM3 6h7v1h-7zM4 7h5v2h-5zM3 9h3v1h-3zM7 9h3v1h-3zM3 10h2v1h-2zM8 10h2v1h-2zM2 11h1v1h-1zM10 11h1v1h-1z"/></svg>
+      <span>Dominion</span><span class="brand-tag">SMP</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="pvp.html">PvP</a>
+      <a href="rankings.html">Rankings</a>
+      <a href="gallery.html">Gallery</a>
+    </nav>
+    <div class="topbar-end">
+      <a class="season-pill" href="season.html"><span data-season>Season 1</span></a>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Change theme" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero" aria-label="Welcome">
+    <img class="hero-bg" src="assets/photos/spawn_sunset.webp" alt="" width="1600" height="900" fetchpriority="high">
+    <div class="hero-copy">
+      <p class="eyebrow enter"><svg class="star" viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 1h1v2h-1zM5 3h3v1h-3zM1 4h11v1h-11zM2 5h9v1h-9zM3 6h7v1h-7zM4 7h5v2h-5zM3 9h3v1h-3zM7 9h3v1h-3zM3 10h2v1h-2zM8 10h2v1h-2zM2 11h1v1h-1zM10 11h1v1h-1z"/></svg>Made in Ghana</p>
+      <h1 class="hero-title enter" style="--d:1">Dominion SMP</h1>
+      <p class="hero-lede enter" style="--d:2">Survival, low-ping duels, and a new theme every season.</p>
+      <div class="cta enter" style="--d:3">
+        <a class="btn btn-primary" href="season.html">This season</a>
+        <a class="btn btn-ghost" href="rankings.html">Rankings</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="enter" style="--d:4" data-join></div>
+
+  <a class="season-banner enter" style="--d:5" href="season.html">
+    <div>
+      <span class="live"><span data-season>Season 1</span></span>
+      <h2 id="season-title">This season</h2>
+      <p id="season-meta"></p>
+    </div>
+    <div class="sprites" id="season-sprites" aria-hidden="true"></div>
+    <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a>
+
+
+  <section class="section split reveal">
+    <div id="hub-shot"></div>
+    <div>
+      <h2 class="h2">Start in the hub</h2>
+      <p class="sub">Pick an NPC to choose your server.</p>
+      <div class="servers" id="servers"></div>
+    </div>
+  </section>
+
+  <section class="section split reveal">
+    <div>
+      <h2 class="h2">Dominion Duels</h2>
+      <p class="sub">Pick a kit, drop into an arena, and fight.</p>
+      <div class="tags"><span class="tag">1v1 duels</span><span class="tag">Kits</span><span class="tag">Arenas</span><span class="tag">Low ping</span></div>
+      <div class="cta"><a class="btn btn-primary btn-sm" href="pvp.html">Kits and modes</a><a class="btn btn-ghost btn-sm" href="rankings.html">See who’s on top</a></div>
+    </div>
+    <div id="duels-shot"></div>
+  </section>
+
+  <section class="section reveal">
+    <div class="section-head">
+      <h2 class="h2">From the server</h2>
+      <a class="btn btn-ghost btn-sm" href="gallery.html">Open gallery</a>
+    </div>
+    <div class="preview" id="preview"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <p class="foot-brand"><svg class="star" viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 1h1v2h-1zM5 3h3v1h-3zM1 4h11v1h-11zM2 5h9v1h-9zM3 6h7v1h-7zM4 7h5v2h-5zM3 9h3v1h-3zM7 9h3v1h-3zM3 10h2v1h-2zM8 10h2v1h-2zM2 11h1v1h-1zM10 11h1v1h-1z"/></svg>Dominion SMP</p>
+    <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. · <a href="admin.html">Admin</a></p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/site.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

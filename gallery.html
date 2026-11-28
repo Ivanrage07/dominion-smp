@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery · Dominion SMP</title>
+<meta name="description" content="Screenshots from around Dominion SMP.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="Dominion SMP home">
+      <svg class="star" viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 1h1v2h-1zM5 3h3v1h-3zM1 4h11v1h-11zM2 5h9v1h-9zM3 6h7v1h-7zM4 7h5v2h-5zM3 9h3v1h-3zM7 9h3v1h-3zM3 10h2v1h-2zM8 10h2v1h-2zM2 11h1v1h-1zM10 11h1v1h-1z"/></svg>
+      <span>Dominion</span><span class="brand-tag">SMP</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="pvp.html">PvP</a>
+      <a href="rankings.html">Rankings</a>
+      <a href="gallery.html" aria-current="page">Gallery</a>
+    </nav>
+    <div class="topbar-end">
+      <a class="season-pill" href="season.html"><span data-season>Season 1</span></a>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Change theme" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <header class="page-head">
+    <h1 class="enter">Gallery</h1>
+  </header>
+  <div id="gallery"></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <p class="foot-brand"><svg class="star" viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 1h1v2h-1zM5 3h3v1h-3zM1 4h11v1h-11zM2 5h9v1h-9zM3 6h7v1h-7zM4 7h5v2h-5zM3 9h3v1h-3zM7 9h3v1h-3zM3 10h2v1h-2zM8 10h2v1h-2zM2 11h1v1h-1zM10 11h1v1h-1z"/></svg>Dominion SMP</p>
+    <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. · <a href="admin.html">Admin</a></p>
+  </div>
+</footer>
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <img id="lb-img" alt="">
+  <p class="lb-cap"><span id="lb-cap"></span><small id="lb-count"></small></p>
+  <button class="icon-btn lb-close" id="lb-close" type="button" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  <button class="icon-btn lb-prev" id="lb-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  <button class="icon-btn lb-next" id="lb-next" type="button" aria-label="Next photo"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/gallery.js"></script>
+</body>
+</html>

@@ -14,7 +14,7 @@ for (const s of D.SERVERS) {
   if (s.lowPing) side.append(h('span', { class: 'tag tag-accent', text: 'Low ping' }));
   $('#servers').append(h('article', { class: 'srv' }, [
     h('img', { class: 'srv-icon', src: S.iconURL(s.icon), alt: '', width: 16, height: 16 }),
-    h('div', null, [h('h3', { text: s.name }), h('p', { text: s.desc })]),
+    h('div', null, [h('h3', { text: s.name }), s.desc ? h('p', { text: s.desc }) : null]),
     side
   ]));
 }

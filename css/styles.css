@@ -151,6 +151,8 @@ a{color:var(--accent)}
 .addr:active{transform:scale(.97)}
 .addr svg{flex:none;width:14px;height:14px;color:var(--muted)}
 .addr-k{color:var(--muted)}
+a.addr{text-decoration:none}
+.tag.kit{padding:var(--sp-2) var(--sp-4);color:var(--text);font-weight:600;font-size:.9375rem}
 
 /* ---------- home: this season ---------- */
 .season-banner{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:var(--sp-5);margin-top:var(--sp-4);padding:var(--sp-5);border:1px solid var(--border);border-radius:var(--r);background:linear-gradient(120deg,var(--accent-soft),transparent 60%),var(--surface);color:var(--text);text-decoration:none;transition:border-color .2s}

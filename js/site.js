@@ -62,10 +62,19 @@ function addr(value, label, key) {
   b.insertAdjacentHTML('beforeend', COPY_ICON);
   return b;
 }
+const OUT_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 3h4v4M13 3 7 9M11 9.5V13H3V5h3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function discordLink() {
+  const a = h('a', { class: 'addr', href: D.DISCORD, target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'Join the Discord (opens in a new tab)' }, D.DISCORD.replace(/^https?:\/\//, ''));
+  a.insertAdjacentHTML('beforeend', OUT_ICON);
+  return a;
+}
+/* every footer Discord link follows data.js */
+for (const a of $$('[data-discord]')) { if (D.DISCORD) a.href = D.DISCORD; else a.remove(); }
 for (const slot of $$('[data-join]')) {
   const J = D.JOIN || {}, items = [];
   if (J.java) items.push(['Java', [addr(J.java, 'Java address')]]);
   if (J.bedrock) items.push(['Bedrock', [addr(J.bedrock, 'Bedrock address'), J.port ? addr(J.port, 'Bedrock port', 'Port') : null]]);
+  if (D.DISCORD) items.push(['Discord', [discordLink()]]);
   if (!items.length) { slot.remove(); continue; }
   slot.classList.add('join');
   slot.setAttribute('aria-label', 'How to join');

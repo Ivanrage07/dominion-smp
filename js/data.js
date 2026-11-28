@@ -12,33 +12,27 @@ window.DOMINION = {
   /* ---------- previous seasons, newest first ---------- */
   /* When a season ends, copy its theme here and put the new one in SEASON above. */
   PAST_SEASONS: [
-    { theme: 'Bloodlines', desc: 'Every player had a bloodline with its own powers.' }
+    { theme: 'Bloodlines' }
   ],
 
   /* ---------- how to join ---------- */
   /* One address for everything: players land in the hub and pick a server there. Leave one empty ('') to hide it. */
   JOIN: { java: 'play.dominionmc.top', bedrock: 'bedrock.dominionmc.top', port: '25644' },
 
+  /* ---------- Discord invite (shown under the hero and in every footer) ---------- */
+  DISCORD: 'https://discord.gg/4SYX2dbJ',
+
   /* ---------- servers (the three NPCs in the hub) ---------- */
   SERVERS: [
-    { id: 'smp', name: 'Dominion SMP', icon: 'grass', lowPing: false, desc: 'Survival with players from all over Ghana.' },
-    { id: 'pvp', name: 'Dominion PvP', icon: 'swords', lowPing: true, desc: 'Kit duels, parties and tournaments.' },
-    { id: 'events', name: 'Events', icon: 'trophy', lowPing: false, desc: 'Tournaments and one-off events.' }
+    { id: 'smp', name: 'Dominion SMP', icon: 'grass', lowPing: false },
+    { id: 'pvp', name: 'Dominion PvP', icon: 'swords', lowPing: true },
+    { id: 'events', name: 'Events', icon: 'trophy', lowPing: false }
   ],
 
   /* ---------- the PvP page ---------- */
   /* Copied from the DominionDuels plugin (kits.yml and biome-arenas.yml). Change these when the server's kits or biomes change. */
   PVP: {
-    kits: [
-      ['Sword', 'Diamond gear, shield and pots'],
-      ['UHC', 'No natural regen, golden apples only'],
-      ['Spear', 'Lunge in, charge attacks and reach'],
-      ['Mace', 'Wind charges, pearls and smash attacks'],
-      ['Diamond SMP', 'Totems, pearls, cobwebs and splash pots'],
-      ['Axe', 'Disable shields, crit hard'],
-      ['Elytra Mace', 'Elytra, rockets, wind charges and a mace'],
-      ['Cart', 'Rails, TNT carts and a flame bow']
-    ],
+    kits: ['Sword', 'UHC', 'Spear', 'Mace', 'Diamond SMP', 'Axe', 'Elytra Mace', 'Cart'],
     biomes: ['Plains', 'Badlands', 'Desert', 'Snowy Plains', 'Savanna', 'Cherry Grove', 'Meadow', 'Forest']
   },
 

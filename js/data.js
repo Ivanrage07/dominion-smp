@@ -20,7 +20,7 @@ window.DOMINION = {
   JOIN: { java: 'play.dominionmc.top', bedrock: 'bedrock.dominionmc.top', port: '25644' },
 
   /* ---------- Discord invite (shown under the hero and in every footer) ---------- */
-  DISCORD: 'https://discord.gg/4SYX2dbJ',
+  DISCORD: 'https://discord.gg/fvpRKpsJac',
 
   /* ---------- servers (the three NPCs in the hub) ---------- */
   SERVERS: [

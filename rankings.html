@@ -43,10 +43,16 @@
       <h1 class="enter">Rankings</h1>
       <p class="sub enter" style="--d:1" id="rank-meta">&nbsp;</p>
     </div>
-    <a class="btn btn-ghost btn-sm" id="edit-link" href="admin" hidden>Edit</a>
+    <div class="page-actions">
+      <button class="btn btn-ghost btn-sm tier-toggle" id="tier-toggle" type="button" aria-expanded="false" aria-controls="tierlist" hidden><span>Full list</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <a class="btn btn-ghost btn-sm" id="edit-link" href="admin" hidden>Edit</a>
+    </div>
   </header>
   <div class="enter" id="modes" style="--d:2"></div>
-  <div id="tierlist" role="tabpanel" aria-label="Tier list"></div>
+  <div id="rank-panel" role="tabpanel" aria-label="Tier list">
+    <div class="tier-preview" id="tier-preview"></div>
+    <div id="tierlist" hidden></div>
+  </div>
 </main>
 
 <footer class="foot">

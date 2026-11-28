@@ -150,6 +150,9 @@ function fillTierPick(box, selected, onPick) {
      opts.onMove(name, tierId, beforeName) when a name is dropped on a row
    Without opts.editable the list is read-only. */
 const EASE = 'cubic-bezier(.2,.8,.2,1)', SPRING = 'cubic-bezier(.34,1.56,.64,1)';
+/* A player's Minecraft head image (used by the tier list and the rankings preview) */
+const headURL = name => 'https://mc-heads.net/avatar/' + encodeURIComponent(name) + '/64';
+
 function createTierList(root, opts) {
   opts = opts || {};
   const editable = !!opts.editable;
@@ -173,7 +176,7 @@ function createTierList(root, opts) {
      if the image can't load at all, the name shows on its own. */
   function head(name) {
     return h('img', {
-      class: 'chip-head', src: 'https://mc-heads.net/avatar/' + encodeURIComponent(name) + '/64', alt: '',
+      class: 'chip-head', src: headURL(name), alt: '',
       width: '20', height: '20', loading: 'lazy', decoding: 'async', draggable: 'false', referrerpolicy: 'no-referrer',
       onerror: e => e.currentTarget.remove()
     });
@@ -254,5 +257,5 @@ function createTierList(root, opts) {
   return { render, leave };
 }
 
-D.roster = { NAME_RE, clean,fmtDate, modeFromHash, ghReady, token, setToken, fetchRemote, load, verifyKey, save, createModeTabs, fillTierPick, createTierList };
+D.roster = { NAME_RE, clean, fmtDate, headURL, modeFromHash, ghReady, token, setToken, fetchRemote, load, verifyKey, save, createModeTabs, fillTierPick, createTierList };
 })();

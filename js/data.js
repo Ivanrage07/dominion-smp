@@ -12,7 +12,7 @@ window.DOMINION = {
   /* ---------- previous seasons, newest first ---------- */
   /* When a season ends, copy its theme here and put the new one in SEASON above. */
   PAST_SEASONS: [
-    { theme: 'Bloodlines', desc: 'Origins Reborn' }
+    { theme: 'Bloodlines', desc: 'Every player had a bloodline with its own powers.' }
   ],
 
   /* ---------- how to join ---------- */
@@ -21,9 +21,9 @@ window.DOMINION = {
 
   /* ---------- servers (the three NPCs in the hub) ---------- */
   SERVERS: [
-    { id: 'smp', name: 'Dominion SMP', icon: 'grass', lowPing: false, desc: 'Survival with players across Ghana.' },
-    { id: 'pvp', name: 'Dominion PvP', icon: 'swords', lowPing: true, desc: '1v1 kit duels.' },
-    { id: 'events', name: 'Events', icon: 'trophy', lowPing: false, desc: 'Special events run by the admins.' }
+    { id: 'smp', name: 'Dominion SMP', icon: 'grass', lowPing: false, desc: 'Survival with players from all over Ghana.' },
+    { id: 'pvp', name: 'Dominion PvP', icon: 'swords', lowPing: true, desc: 'Kit duels, parties and tournaments.' },
+    { id: 'events', name: 'Events', icon: 'trophy', lowPing: false, desc: 'Tournaments and one-off events.' }
   ],
 
   /* ---------- the PvP page ---------- */

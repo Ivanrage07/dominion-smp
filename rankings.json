@@ -1,11 +1,41 @@
 {
-  "updated": "",
+  "updated": "2026-11-28",
   "modes": {
-    "sword": [],
-    "axe": [],
-    "uhc": [],
-    "diamond_smp": [],
-    "mace": [],
-    "spearmace": []
+    "sword": [
+      {
+        "name": "osnsGami",
+        "tier": "LT5"
+      }
+    ],
+    "axe": [
+      {
+        "name": "osnsGami",
+        "tier": "LT5"
+      }
+    ],
+    "uhc": [
+      {
+        "name": "osnsGami",
+        "tier": "LT5"
+      }
+    ],
+    "diamond_smp": [
+      {
+        "name": "osnsGami",
+        "tier": "LT5"
+      }
+    ],
+    "mace": [
+      {
+        "name": "osnsGami",
+        "tier": "LT5"
+      }
+    ],
+    "spearmace": [
+      {
+        "name": "osnsGami",
+        "tier": "LT5"
+      }
+    ]
   }
 }

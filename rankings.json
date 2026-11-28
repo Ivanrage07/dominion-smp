@@ -4,12 +4,12 @@
     "sword": [],
     "axe": [
       {
-        "name": "geekinrayy",
-        "tier": "LT5"
-      },
-      {
         "name": "osnsGami",
         "tier": "HT1"
+      },
+      {
+        "name": "geekinrayy",
+        "tier": "LT1"
       }
     ],
     "uhc": [

@@ -78,11 +78,26 @@ async function start() {
 }
 
 /* ---------- sign in / out ---------- */
+/* The admin password unlocks the GitHub key stored, encrypted, in js/admin-key.json.
+   Without the password that file is useless; each guess takes a deliberately slow key derivation.
+   A real GitHub key (github_pat_… / ghp_…) can still be pasted instead of the password. */
+async function unlock(password) {
+  const blob = await (await fetch('js/admin-key.json', { cache: 'no-store' })).json();
+  const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: bytes(blob.salt), iterations: blob.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(blob.iv) }, key, bytes(blob.ct)));
+}
 $('#signin').addEventListener('submit', async e => {
   e.preventDefault();
-  const inp = $('#key'), msg = $('#signin-msg'), btn = $('#signin-btn'), tok = inp.value.trim();
-  if (!tok) { msg.textContent = ''; inp.focus(); return; }
+  const inp = $('#key'), msg = $('#signin-msg'), btn = $('#signin-btn'), entered = inp.value;
+  if (!entered.trim()) { msg.textContent = ''; inp.focus(); return; }
   msg.textContent = 'Checking…'; btn.disabled = true;
+  let tok = entered.trim();
+  if (!/^(github_pat_|ghp_)/.test(tok)) {
+    try { tok = await unlock(entered); }
+    catch (err) { btn.disabled = false; msg.textContent = 'Wrong password.'; inp.select(); return; }
+  }
   const result = await R.verifyKey(tok);
   btn.disabled = false;
   if (result !== 'ok') {

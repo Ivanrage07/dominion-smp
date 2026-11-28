@@ -21,6 +21,6 @@ for (const s of D.SERVERS) {
 
 /* screenshots (each one opens in the gallery) */
 $('#hub-shot').replaceWith(shot('hub_npcs'));
-$('#duels-shot').replaceWith(shot('duels'));
+$('#duels-shot').replaceWith(shot('duels_stadium'));
 for (const id of ['spawn_night', 'dragon', 'hub_fog']) $('#preview').append(shot(id));
 })();

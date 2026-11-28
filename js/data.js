@@ -47,10 +47,14 @@ window.DOMINION = {
   GALLERY: [
     { title: 'The hub', layout: 'feature',
       shots: [['hub_npcs', 'The three NPCs: Events, Dominion SMP and Dominion PvP'], ['hub_fog', 'The Dominion gate on a foggy day'], ['hub_aerial', 'The hub from above'], ['hub_floor', 'Under the gate'], ['hub_npcs_wide', 'Choosing a server']] },
+    { title: 'Weapon altars', layout: 'two',
+      shots: [['altars_wide', 'The weapon altars'], ['altars', 'The Wand of Illusion recipe at its altar']] },
+    { title: 'Duels', layout: 'two',
+      shots: [['duels_stadium', 'The duel stadium'], ['duel_forest', 'geekinrayy against osnsGami in a forest arena']] },
     { title: 'Spawn', layout: 'two',
       shots: [['spawn_sunset', 'Spawn at sunset'], ['spawn_night', 'Spawn at night'], ['spawn_day', 'Spawn in the daytime'], ['spawn_lanterns', 'The lantern-lit square at dusk']] },
     { title: 'On the server', layout: 'two',
-      shots: [['dragon', 'The squad heading through a stronghold to fight the Ender Dragon'], ['duels', 'osnsGami against osnsRauf in a Mace duel']] }
+      shots: [['dragon', 'The squad heading through a stronghold to fight the Ender Dragon'], ['duels', 'osnsGami against osnsRauf in a Mace duel'], ['smp_cave', 'A base built into an amethyst cave'], ['hills', 'osnsRauf out in the hills']] }
   ],
 
   /* ---------- rankings: gamemodes ---------- */

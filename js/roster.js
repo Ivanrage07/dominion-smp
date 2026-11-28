@@ -98,15 +98,17 @@ async function save(next) {
 
 /* ---------- gamemode tabs ---------- */
 /* opts.value is the gamemode to start on, opts.onChange(id) runs when another one is picked,
-   opts.panel is the id of the element the tabs switch. */
+   opts.panel is the id of the element the tabs switch.
+   opts.modes replaces the gamemode list (the rankings page adds an Overall tab). */
 function createModeTabs(root, opts) {
   opts = opts || {};
-  let value = modeById(opts.value) ? opts.value : MODES[0].id;
+  const list = opts.modes || MODES, has = id => list.some(m => m.id === id);
+  let value = has(opts.value) ? opts.value : list[0].id;
   root.textContent = '';
   root.classList.add('modes');
   root.setAttribute('role', 'tablist'); root.setAttribute('aria-label', 'Gamemode');
   const ink = h('span', { class: 'modes-ink', 'aria-hidden': 'true' });
-  const tabs = MODES.map(m => h('button', { class: 'mode', type: 'button', role: 'tab', 'data-mode': m.id, 'aria-controls': opts.panel, text: m.name, onclick: () => pick(m.id) }));
+  const tabs = list.map(m => h('button', { class: 'mode', type: 'button', role: 'tab', 'data-mode': m.id, 'aria-controls': opts.panel, text: m.name, onclick: () => pick(m.id) }));
   root.append(ink, ...tabs);
   /* slide the highlight under the chosen tab */
   function place(animate) {
@@ -117,7 +119,7 @@ function createModeTabs(root, opts) {
     if (!animate) { void ink.offsetWidth; ink.style.transition = ''; }
   }
   function mark() { for (const b of tabs) { const on = b.dataset.mode === value; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; } }
-  function set(id) { if (!modeById(id)) return; value = id; mark(); place(true); }
+  function set(id) { if (!has(id)) return; value = id; mark(); place(true); }
   function pick(id) { if (id === value) return; set(id); if (opts.onChange) opts.onChange(id); }
   root.addEventListener('keydown', e => {
     const i = tabs.indexOf(document.activeElement); if (i < 0) return;

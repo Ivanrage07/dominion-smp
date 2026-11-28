@@ -66,6 +66,10 @@ window.DOMINION = {
   /* Best first, in pairs: HT = high tier, LT = low tier. These must match the "tier" values in rankings.json. */
   TIERS: [['HT1', 'LT1'], ['HT2', 'LT2'], ['HT3', 'LT3'], ['HT4', 'LT4'], ['HT5', 'LT5']],
 
+  /* ---------- rankings: the Overall leaderboard ---------- */
+  /* Points for each tier. A player's points from every gamemode are added up. */
+  TIER_POINTS: { HT1: 60, LT1: 45, HT2: 30, LT2: 20, HT3: 10, LT3: 6, HT4: 4, LT4: 3, HT5: 2, LT5: 1 },
+
   /* ---------- where the rankings are stored ---------- */
   /* The rankings live in rankings.json in your GitHub repository, so the website and the Discord bot share them.
      On GitHub Pages (yourname.github.io/repo) owner and repo are worked out from the address, so you can leave them empty. */
